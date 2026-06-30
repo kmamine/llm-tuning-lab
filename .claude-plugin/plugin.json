@@ -1,0 +1,18 @@
+{
+  "name": "llm-tuning-lab",
+  "description": "A suite of instructional skills for rigorous LLM tuning and post-training: full / parameter-efficient (LoRA, QLoRA) fine-tuning, continual pretraining, supervised fine-tuning, preference optimization (DPO/ORPO/KTO), model merging (TIES/DARE/SLERP/breadcrumbs/DELLA), the merge-corrected iterative SFT recipe, benchmark evaluation, autonomous hyperparameter sweeps, experiment tracking, and publishing — all on an experimental-methodology and scientific-rigor backbone.",
+  "version": "0.1.0",
+  "author": {
+    "name": "kmamine"
+  },
+  "homepage": "https://github.com/kmamine/llm-tuning-lab",
+  "repository": "https://github.com/kmamine/llm-tuning-lab",
+  "license": "MIT",
+  "keywords": [
+    "llm", "fine-tuning", "post-training", "sft", "lora", "qlora", "peft",
+    "continual-pretraining", "dpo", "preference-optimization", "model-merging",
+    "mergekit", "ties", "dare", "slerp", "distillation", "lm-evaluation-harness",
+    "hyperparameter-tuning", "mlflow", "trl", "experimental-methodology"
+  ],
+  "skills": "./skills/"
+}
