@@ -56,7 +56,7 @@ def main():
     print(f"skills found: {sorted(skills)}")
     if errors:
         print("\nFAIL:"); [print("  -", e) for e in errors]; sys.exit(1)
-    print(f"OK — {len(skills)} skills, frontmatter + plugin.json + cross-links valid")
+    print(f"OK - {len(skills)} skills, frontmatter + plugin.json + cross-links valid")
 
 
 if __name__ == "__main__":

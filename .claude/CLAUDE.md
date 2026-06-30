@@ -1,4 +1,4 @@
-# llm-tuning-lab — maintainer guide
+# llm-tuning-lab - maintainer guide
 
 This plugin is a **suite of instructional skills** for LLM tuning / post-training. Skills are guidance
 (`SKILL.md` + copy-paste templates in each skill's `scripts/`), **not** an installed Python package.
@@ -15,7 +15,7 @@ This plugin is a **suite of instructional skills** for LLM tuning / post-trainin
 - Body shape: Overview → When to use / When NOT → decision flow → method + inline code → rigor checklist /
   common mistakes → Integration with other skills. Heavy detail → `references/`; runnable templates →
   `scripts/`.
-- **Every skill links back to `tuning-methodology`** — the rigor backbone is non-negotiable.
+- **Every skill links back to `tuning-methodology`** - the rigor backbone is non-negotiable.
 - Mark guidance as **[validated]** (empirically backed by the worked example) vs **[method-derived]**
   (from established practice) so users know the evidence level. The merge-corrected SFT path is the
   validated flagship; CPT / DPO / QLoRA skills are method-derived.

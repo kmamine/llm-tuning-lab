@@ -1,4 +1,4 @@
-# Worked example — the study these skills are distilled from
+# Worked example - the study these skills are distilled from
 
 Every skill in this suite was generalized from one real, end-to-end study, so the patterns are battle-
 tested rather than hypothetical.
@@ -8,7 +8,7 @@ reasoning data (`WithinUsAI/claude_mythos_distilled_25k`) into `Qwen/Qwen3.5-0.8
 as a per-epoch correction against catastrophic forgetting, with a 7-way merge-method comparison.
 
 **Headline result (full eval, ±1 SE):** the merge checkpoint reached **GSM8K +3.7 pts (≈2σ)** over the
-untrained instruct model while **MMLU was retained**; aggregate gains were within noise on a single run —
+untrained instruct model while **MMLU was retained**; aggregate gains were within noise on a single run -
 reported honestly with error bars + threats-to-validity rather than overclaimed.
 
 **Key empirical lessons baked into the skills:**
@@ -17,7 +17,7 @@ reported honestly with error bars + threats-to-validity rather than overclaimed.
 - **Merging helps most right after the instruct→SFT jump** (epoch 1); once stabilized, plain SFT wins.
   *When* you merge matters more than *which* method. → `merge-corrected-sft`, `model-merging`.
 - **Trim-based merges (TIES/DARE-TIES) led** when merging mattered; SLERP was weakest. → `model-merging`.
-- Cheap in-loop proxies (`limit=32`) are **too noisy** to draw conclusions — only the full eval with
+- Cheap in-loop proxies (`limit=32`) are **too noisy** to draw conclusions - only the full eval with
   stderr supports claims; single-seed runs can't assert significance. → `tuning-methodology`,
   `llm-evaluation`, `hyperparameter-sweep`.
 

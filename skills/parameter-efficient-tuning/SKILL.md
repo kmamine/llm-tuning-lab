@@ -9,7 +9,7 @@ metadata:
 # Parameter-efficient tuning (LoRA / QLoRA)  [method-derived]
 
 ## Overview
-Train small low-rank adapters instead of all weights — drastically less memory and far more experiments
+Train small low-rank adapters instead of all weights - drastically less memory and far more experiments
 per GPU-hour. PEFT is a *modifier* you apply to SFT, DPO, or CPT, not a separate objective.
 
 **Core principle:** freeze the base, learn a low-rank delta; for merging/publishing, materialize the adapter back into full weights.
@@ -22,15 +22,15 @@ per GPU-hour. PEFT is a *modifier* you apply to SFT, DPO, or CPT, not a separate
 - You need the cleanest possible task-vector for merging studies (full FT gives that), and you have the VRAM.
 
 ## Choices
-- **LoRA:** `r` (rank) 8–64 (higher = more capacity); `lora_alpha` ≈ `2·r`; `dropout` ~0.05;
+- **LoRA:** `r` (rank) 8-64 (higher = more capacity); `lora_alpha` ≈ `2·r`; `dropout` ~0.05;
   `target_modules` = `all-linear` (simple) or the attention+MLP projections
   (`q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj`).
 - **QLoRA:** load the base in 4-bit (NF4, double-quant, bf16 compute) + LoRA on top. Same knobs; ~4× less
   base memory at a small speed cost. Use when even LoRA won't fit.
-- **Scheduler/lr:** LoRA tolerates higher lr (1e-4–2e-4) than full FT (~1e-5).
+- **Scheduler/lr:** LoRA tolerates higher lr (1e-4-2e-4) than full FT (~1e-5).
 
 ## Memory math (rule of thumb)
-Full FT ≈ params×(2 bytes weights + 2 grads + 8 optimizer states) ≈ ~12–16 B/param. LoRA trains only the
+Full FT ≈ params×(2 bytes weights + 2 grads + 8 optimizer states) ≈ ~12-16 B/param. LoRA trains only the
 adapter (tiny) so optimizer/grad memory is negligible; the base is the floor (2 B/param bf16, ~0.5 B/param
 4-bit QLoRA). Add activations (cut with `gradient_checkpointing`).
 

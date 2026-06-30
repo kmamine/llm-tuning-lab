@@ -6,7 +6,7 @@ metadata:
   related_skills: [llm-tuning, tuning-methodology, supervised-finetuning, model-merging, llm-evaluation, hyperparameter-sweep, experiment-ops]
 ---
 
-# Merge-corrected iterative SFT  [validated — flagship recipe]
+# Merge-corrected iterative SFT  [validated - flagship recipe]
 
 ## Overview
 Interleave **SFT (gradient learning)** with **model merging (a closed-form correction)** in one loop:
@@ -36,7 +36,7 @@ final: FULL benchmarks on the original control, final-SFT, and global best
 ```
 Templates: `scripts/orchestrator.py` (single-process driver; shells out to the SFT worker via
 `accelerate launch`, runs merge on CPU + eval on the free GPU) and `scripts/recipe.py`
-(`decide` / `pick_best` — the decision policy).
+(`decide` / `pick_best` - the decision policy).
 
 ## Decision policy (`pick_best`)
 Highest aggregate wins; **on ties, a merge beats plain SFT** (bias toward the capability-preserving
@@ -46,7 +46,7 @@ correction). NaN/missing eval → treated as worst. Don't flip the tie-bias sile
 - **Orchestrator (single process)** drives the loop; **SFT runs in a subprocess** via `accelerate launch`
   (multi-GPU) so the orchestration stays free of rank-guards. Merge = CPU; eval = one free GPU.
 - **Checkpoint cap:** keep ≤N dirs; prune oldest, but never the current `live` or the global `best`.
-- **Tracking:** log every candidate per epoch (params + per-benchmark + aggregate) — see `experiment-ops`.
+- **Tracking:** log every candidate per epoch (params + per-benchmark + aggregate) - see `experiment-ops`.
 
 ## What the worked example found  [validated]
 - The merge correction mattered **mostly at epoch 1** (right after the instruct→SFT jump); afterwards plain
@@ -55,7 +55,7 @@ correction). NaN/missing eval → treated as worst. Don't flip the tie-bias sile
 - The recipe preserved MMLU while improving GSM8K; gains beyond ~2σ require care (see `tuning-methodology`).
 
 ## Common mistakes
-- Using noisy in-loop (`limit`ed) scores as the *final* result — they only drive the per-epoch decision.
+- Using noisy in-loop (`limit`ed) scores as the *final* result - they only drive the per-epoch decision.
 - Re-merging against a moving anchor: keep the **original** model fixed as the merge anchor across epochs.
 - Forgetting the original-model control in the final table.
 

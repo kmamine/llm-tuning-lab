@@ -32,10 +32,10 @@ hypothesis → change ONE variable → train (cheap proxy in-loop) → FULL eval
 ## Non-negotiables
 1. **Control = the original, untrained model**, evaluated on the *same* suite, *same* mode. Always include it. (See `llm-evaluation`.)
 2. **One variable at a time** (lr, OR method, OR α, OR epochs). If you change several, you can't attribute the effect.
-3. **Cheap proxy for decisions, full eval for claims.** In-loop evals use `limit=N` to be fast; never report those as results — they're high-variance (see numbers below).
+3. **Cheap proxy for decisions, full eval for claims.** In-loop evals use `limit=N` to be fast; never report those as results - they're high-variance (see numbers below).
 4. **Error bars.** Report each metric ± standard error (lm-eval emits per-task stderr; capture it).
 5. **Significance.** Δ vs control is meaningful only if `Δ ≳ 2·SE_diff`, where `SE_diff ≈ sqrt(SE_a² + SE_b²)`. For an aggregate of K benchmarks, `SE_agg ≈ sqrt(Σ SEᵢ²)/K`.
-6. **Single-seed ≠ significant.** One run can't establish significance across seeds — say so; run multiple seeds if the claim matters.
+6. **Single-seed ≠ significant.** One run can't establish significance across seeds - say so; run multiple seeds if the claim matters.
 7. **Reproducibility.** Record the exact command, **commit hash**, env versions, **seed**, and the full config.
 
 ## Reproducible config pattern
@@ -46,7 +46,7 @@ Resolve `dataclass defaults → YAML → --set key=value`, then **coerce to the 
 ## Significance worked rule (from the worked example)
 Full-eval sample sizes → analytic SE: GSM8K n≈1319 → ±0.013; MMLU n≈14042 → ±0.004; ARC-C n≈1172 → ±0.014;
 aggregate ≈ ±0.007. So a +0.010 aggregate gain is ≈1.1σ → **not** significant; a +3.7-pt GSM8K gain is ≈2σ
-→ marginally significant. At `limit=32`, GSM8K/ARC SE ≈ ±0.06–0.09 (ranking only, never claims).
+→ marginally significant. At `limit=32`, GSM8K/ARC SE ≈ ±0.06-0.09 (ranking only, never claims).
 
 ## Common mistakes
 - Reporting in-loop `limit`ed numbers as the result. (They're noisy proxies.)

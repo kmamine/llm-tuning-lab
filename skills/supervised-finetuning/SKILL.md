@@ -10,9 +10,9 @@ metadata:
 
 ## Overview
 Train a causal LM to imitate target responses (instruction-tuning, or sequence-level **distillation** on a
-teacher's outputs — no teacher logits needed). Use TRL's `SFTTrainer`.
+teacher's outputs - no teacher logits needed). Use TRL's `SFTTrainer`.
 
-**Core principle:** SFT imitates the *text* of the targets. On narrow/templated data it memorizes fast — measure generalization, don't assume it.
+**Core principle:** SFT imitates the *text* of the targets. On narrow/templated data it memorizes fast - measure generalization, don't assume it.
 
 ## When to use
 - You have `prompt → response` pairs (or chat `messages`), including distilled/teacher-generated data.
@@ -30,22 +30,22 @@ Template: `scripts/sft_worker.py` (one epoch; launch via `accelerate launch` for
 - **Multi-GPU:** plain `accelerate launch --num_processes N` with a DDP config; for big full-FT use FSDP.
 
 ## The over-memorization caveat  [validated]
-On heavily-templated data, train loss can collapse to ~0.02 with ~99% token accuracy within tens of steps —
+On heavily-templated data, train loss can collapse to ~0.02 with ~99% token accuracy within tens of steps -
 the model memorizes the *format*, not necessarily the reasoning. Lowering lr (e.g. 1e-5 → 5e-6) slows but
-may not prevent it. **Mitigations:** lower lr, fewer epochs, assistant-only loss, more diverse data, and —
-the validated one — pair SFT with a merge correction (`merge-corrected-sft`). Always confirm with a full
+may not prevent it. **Mitigations:** lower lr, fewer epochs, assistant-only loss, more diverse data, and -
+the validated one - pair SFT with a merge correction (`merge-corrected-sft`). Always confirm with a full
 benchmark eval vs the original-model control; don't trust low train loss as "it learned".
 
 ## Decisions
 - **Full vs LoRA/QLoRA:** full FT gives a clean delta for merging but costs memory; LoRA/QLoRA enables many
   cheap runs (and must be materialized to full weights before merging). See `parameter-efficient-tuning`.
-- **lr:** start 1e-5 (full) / 1e-4–2e-4 (LoRA); use `hyperparameter-sweep` to choose, but note small-budget
+- **lr:** start 1e-5 (full) / 1e-4-2e-4 (LoRA); use `hyperparameter-sweep` to choose, but note small-budget
   proxies under-train low lr (a real confound).
-- **Epochs:** few (1–3). Watch for loss collapse; more epochs ≠ better generalization.
+- **Epochs:** few (1-3). Watch for loss collapse; more epochs ≠ better generalization.
 
 ## Common mistakes
 - Treating low train loss as success (it's often memorization). Measure on held-out benchmarks.
-- Right-padding for eval generation (use left padding) — but that's an eval concern (`llm-evaluation`).
+- Right-padding for eval generation (use left padding) - but that's an eval concern (`llm-evaluation`).
 - Merging a LoRA adapter directly without materializing it to full weights first.
 
 ## Integration

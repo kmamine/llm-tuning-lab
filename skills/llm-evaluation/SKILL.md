@@ -9,7 +9,7 @@ metadata:
 # LLM evaluation (lm-evaluation-harness)  [validated]
 
 ## Overview
-Measure checkpoints reproducibly with `lm-eval`. The eval is where claims live or die — so capture
+Measure checkpoints reproducibly with `lm-eval`. The eval is where claims live or die - so capture
 **error bars** and compare **apples-to-apples**.
 
 **Core principle:** same tasks, same mode, same n across all checkpoints (incl. the original-model control); report metric ± stderr.
@@ -20,19 +20,19 @@ Measure checkpoints reproducibly with `lm-eval`. The eval is where claims live o
 
 ## Tasks & metrics
 - Pick a *few* with the right shape: **GSM8K** (math reasoning, `exact_match`, generative), **MMLU**
-  (knowledge, `acc`, 57 subtasks — slow), **ARC-Challenge** (`acc_norm`). Add coding (HumanEval/MBPP),
+  (knowledge, `acc`, 57 subtasks - slow), **ARC-Challenge** (`acc_norm`). Add coding (HumanEval/MBPP),
   IFEval, TruthfulQA as the objective demands.
 - **Primary metric extraction:** prefer `exact_match` > `acc_norm` > `acc`; strip the `,filter` suffix.
   Template: `scripts/eval_bench.py` (`primary_metric` / `aggregate` / `primary_stderr`).
 
-## Modes — pick ONE and keep it fixed
-- **Completion mode (no chat template):** comparable across base/instruct/SFT/merged — the default for
+## Modes - pick ONE and keep it fixed
+- **Completion mode (no chat template):** comparable across base/instruct/SFT/merged - the default for
   apples-to-apples merge/SFT studies.
-- **Chat-template mode:** better reflects deployed instruct behavior, but absolute numbers differ — don't
+- **Chat-template mode:** better reflects deployed instruct behavior, but absolute numbers differ - don't
   mix modes within a comparison. (Qwen3-style "thinking" can pollute short-answer tasks; disable it.)
 
 ## Two tiers (don't conflate)
-- **In-loop / proxy:** `--limit N` (e.g. 32–200) for fast per-epoch/per-trial decisions. High variance.
+- **In-loop / proxy:** `--limit N` (e.g. 32-200) for fast per-epoch/per-trial decisions. High variance.
 - **Final:** **no limit** (full set) for any reported number; also evaluate the **original control**.
 
 ## Error bars & significance

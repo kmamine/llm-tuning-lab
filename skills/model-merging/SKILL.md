@@ -9,7 +9,7 @@ metadata:
 # Model merging  [validated]
 
 ## Overview
-Combine checkpoints by arithmetic on their weights — no data, no gradients, near-instant. Work on the
+Combine checkpoints by arithmetic on their weights - no data, no gradients, near-instant. Work on the
 **task vector** `δ = finetuned − anchor` per tensor; the merged model is `anchor + f(δ)`.
 
 **Core principle:** merging is a closed-form correction/combination in weight space; pick the method by how many fine-tunes you have and how much interference there is.
@@ -19,7 +19,7 @@ Combine checkpoints by arithmetic on their weights — no data, no gradients, ne
 - Combine several fine-tunes (different data/skills) into one.
 - As the per-epoch correction in `merge-corrected-sft`.
 
-## The methods (pure PyTorch — template `scripts/merge_methods.py`, `merge_state_dicts`)
+## The methods (pure PyTorch - template `scripts/merge_methods.py`, `merge_state_dicts`)
 With one fine-tune + an anchor (`δ = sft − anchor`):
 | method | f(δ) | knob |
 |---|---|---|
@@ -31,19 +31,19 @@ With one fine-tune + an anchor (`δ = sft − anchor`):
 | **breadcrumbs** | keep δ's middle magnitude band (drop top-γ outliers + small) | density, γ |
 | **della** | magnitude-ranked probabilistic drop + rescale | drop_p, ε |
 
-**Always exclude** `embed_tokens` / `lm_head` (and `wte`/`wpe`) — merging them degrades quality; keep them
+**Always exclude** `embed_tokens` / `lm_head` (and `wte`/`wpe`) - merging them degrades quality; keep them
 from the anchor. Seed any randomized method (DARE/DELLA) for reproducibility.
 
 ## When each applies
 - **Single fine-tune + anchor (most common):** the multi-model *sign-election* of TIES/DARE is degenerate,
   so they reduce to *trim*/*drop* variants of task-arithmetic. linear/ties/dare/breadcrumbs/della/slerp all
-  apply and behave differently — **compare them** (don't assume).  [validated: TIES/DARE-TIES led; SLERP weakest]
-- **Multiple fine-tunes:** TIES/DARE sign-election, `model_stock`, multi-SLERP become meaningful — use
+  apply and behave differently - **compare them** (don't assume).  [validated: TIES/DARE-TIES led; SLERP weakest]
+- **Multiple fine-tunes:** TIES/DARE sign-election, `model_stock`, multi-SLERP become meaningful - use
   `mergekit` (it implements these robustly) rather than hand-rolling.
 
 ## Picking the knob
 - **α (linear/ties/dare):** `α<1` pulls toward the anchor (forgetting guard); `α=1` ≈ the fine-tune.
-- **density (ties/breadcrumbs):** ~0.5–0.9 kept. **drop_p (dare/della):** ~0.5. **slerp t:** 0.3–0.7.
+- **density (ties/breadcrumbs):** ~0.5-0.9 kept. **drop_p (dare/della):** ~0.5. **slerp t:** 0.3-0.7.
 - Sweep with `hyperparameter-sweep`; judge with `llm-evaluation` (full eval + error bars).
 
 ## CLI / usage
@@ -53,8 +53,8 @@ from the anchor. Seed any randomized method (DARE/DELLA) for reproducibility.
 ## Common mistakes
 - Merging `embed_tokens`/`lm_head`. Don't.
 - Assuming `α=1` is "the merge" when the anchor is the fine-tune's own base (then it's just the fine-tune).
-- Hand-rolling multi-model TIES — use mergekit for ≥2 fine-tunes.
-- Reporting a merge "win" from a noisy `limit`ed eval — see `tuning-methodology`.
+- Hand-rolling multi-model TIES - use mergekit for ≥2 fine-tunes.
+- Reporting a merge "win" from a noisy `limit`ed eval - see `tuning-methodology`.
 
 ## Integration
 Core of `merge-corrected-sft`; consumes `supervised-finetuning` checkpoints; measured by `llm-evaluation`.

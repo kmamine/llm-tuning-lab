@@ -13,7 +13,7 @@ Continue next-token pretraining of a base model on a **domain corpus** (raw text
 knowledge/vocabulary. Then optionally **merge the CPT delta onto the instruct model** so it stays
 conversational (chat-vector style).
 
-**Core principle:** CPT adds domain knowledge but erodes general/instruction ability — bound the forgetting with replay and/or a merge back toward the post-trained model.
+**Core principle:** CPT adds domain knowledge but erodes general/instruction ability - bound the forgetting with replay and/or a merge back toward the post-trained model.
 
 ## When to use
 - You have a domain corpus (papers, code, logs, manuals) and want the model to *know* it.
@@ -21,11 +21,11 @@ conversational (chat-vector style).
 
 ## Method
 - **Packing:** tokenize, join documents with EOS, slice into fixed `block_size` blocks; every token is a
-  label (no prompt masking — it's pretraining).
-- **Replay (forgetting guard):** mix in a fraction (`replay_ratio` ~0.05–0.2) of general-text blocks
+  label (no prompt masking - it's pretraining).
+- **Replay (forgetting guard):** mix in a fraction (`replay_ratio` ~0.05-0.2) of general-text blocks
   (e.g. a slice of a web/wiki corpus) so the model doesn't collapse onto the domain.
-- **lr:** small — full CPT ~1e-5–2e-5; LoRA CPT ~1e-4. Too high erases base capability fast.
-- **Budget:** cap by wall-clock or steps; CPT corpora are often small — several passes, not one rushed epoch.
+- **lr:** small - full CPT ~1e-5-2e-5; LoRA CPT ~1e-4. Too high erases base capability fast.
+- **Budget:** cap by wall-clock or steps; CPT corpora are often small - several passes, not one rushed epoch.
 - **Efficiency:** LoRA/QLoRA CPT fits modest GPUs (`parameter-efficient-tuning`); full CPT gives a cleaner delta to merge.
 
 ## Merge back (recommended)

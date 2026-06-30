@@ -5,12 +5,12 @@ by all others.)
 
 ## Before you train
 - [ ] **Hypothesis** stated in one sentence ("merging back toward instruct preserves MMLU while SFT adds GSM8K").
-- [ ] **One variable** changed vs the comparison (lr, method, α, epochs) — not several at once.
+- [ ] **One variable** changed vs the comparison (lr, method, α, epochs) - not several at once.
 - [ ] **Control defined**: the *original, untrained* model is evaluated on the same suite. Always.
-- [ ] **Seed fixed** and recorded; **config fully captured** (typed, reproducible — see config-override pattern).
+- [ ] **Seed fixed** and recorded; **config fully captured** (typed, reproducible - see config-override pattern).
 
 ## While you run
-- [ ] **Cheap proxy** for in-loop decisions (subset, `limit=N`) — but never report proxy numbers as results.
+- [ ] **Cheap proxy** for in-loop decisions (subset, `limit=N`) - but never report proxy numbers as results.
 - [ ] **Track** params + metrics (MLflow/file), best-effort so a tracking hiccup never loses the run.
 - [ ] **Cap artifacts** (checkpoints) so disk doesn't blow up; never delete the live/best checkpoint.
 
@@ -29,4 +29,4 @@ by all others.)
 
 ## Rules of thumb (from the worked example)
 - GSM8K full n≈1319 → SE≈±0.013; MMLU n≈14k → SE≈±0.004; ARC-C n≈1172 → SE≈±0.014.
-- At `limit=32`, GSM8K/ARC SE balloons to ≈±0.06–0.09 — fine for ranking, useless for claims.
+- At `limit=32`, GSM8K/ARC SE balloons to ≈±0.06-0.09 - fine for ranking, useless for claims.

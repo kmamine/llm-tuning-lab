@@ -12,15 +12,15 @@ metadata:
 The umbrella skill: figure out **what you're actually trying to change** in the model, pick the method
 that fits the **data you have** and the **compute you have**, and run it as a controlled experiment.
 
-**Core principle:** method follows objective × data × compute — and every result goes through `tuning-methodology`.
+**Core principle:** method follows objective × data × compute - and every result goes through `tuning-methodology`.
 
-## Step 1 — scope the goal (ask/establish)
+## Step 1 - scope the goal (ask/establish)
 - **Objective:** new *knowledge/domain* · *reasoning/skills* · *instruction-following/format* · *style/persona* · *alignment/preferences* · *combine existing models*.
 - **Data you have:** raw text (unlabeled) · prompt→response (SFT) · preference pairs (chosen/rejected) · just other checkpoints (no data).
 - **Compute/budget:** 1 small GPU · multi-GPU · time cap · must stay cheap (PEFT/QLoRA).
 - **Constraint:** must not forget general capability? (almost always yes for small models.)
 
-## Step 2 — route (decision tree)
+## Step 2 - route (decision tree)
 ```
 Have only checkpoints, no data?            -> model-merging
 Raw domain text, want knowledge?           -> continual-pretraining   (+ merge back to guard forgetting)
@@ -33,7 +33,7 @@ To search hyperparameters:                 -> hyperparameter-sweep
 To track / publish / report:               -> experiment-ops
 ```
 
-## Step 3 — run it rigorously
+## Step 3 - run it rigorously
 Before training: read `tuning-methodology` and lock in the **original-model control**, a fixed **seed**, a
 typed **config**, and **tracking**. Use a **cheap proxy** for in-loop decisions; a **full eval with error
 bars** for any claim.
