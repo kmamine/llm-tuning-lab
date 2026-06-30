@@ -54,7 +54,7 @@ flowchart TB
     TECH --> EV --> XOPS
     HS -. tunes .-> TECH
     TM -. governs every claim .-> TECH
-    TM -. .-> EV
+    TM -.-> EV
 
     classDef star fill:#fff3c4,stroke:#d4a000,stroke-width:2px;
     class MCS star;
@@ -76,14 +76,29 @@ flowchart TB
 | 📊 | **hyperparameter-sweep** | autonomously search hyperparameters with a keep/discard proxy loop |
 | 📊 | **experiment-ops** | track (MLflow), publish to the Hub with a rigorous model card, make report figures |
 
-## 🚀 Quick start
+## 🚀 Install
+
+In Claude Code, add this repo as a marketplace and install the plugin:
 
 ```text
-1. Add this folder as a Claude Code plugin / marketplace.
-2. In any project, just say what you want:
+/plugin marketplace add kmamine/llm-tuning-lab
+/plugin install llm-tuning-lab@llm-tuning-lab
+```
+
+Or from a local clone:
+
+```text
+/plugin marketplace add /path/to/llm-tuning-lab
+/plugin install llm-tuning-lab@llm-tuning-lab
+```
+
+## 🧑‍💻 Use
+
+```text
+1. Just say what you want:
      "fine-tune Llama-3.2-1B on my support transcripts without forgetting"
      "merge these two checkpoints"   ·   "is my tuned model actually better?"
-3. Or invoke directly:  /llm-tuning   (routes you to the rest)
+2. Or invoke directly:  /llm-tuning   (routes you to the rest)
 ```
 
 **Routing cheat-sheet** (the `llm-tuning` decision tree):

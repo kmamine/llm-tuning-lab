@@ -31,6 +31,18 @@ def main():
     except Exception as e:
         errors.append(f"plugin.json invalid: {e}")
 
+    # marketplace.json (so `/plugin marketplace add` + `/plugin install` resolve)
+    mp_path = os.path.join(ROOT, ".claude-plugin", "marketplace.json")
+    if os.path.exists(mp_path):
+        try:
+            mp = json.load(open(mp_path))
+            if not mp.get("name"):
+                errors.append("marketplace.json: missing name")
+            if not mp.get("plugins"):
+                errors.append("marketplace.json: missing plugins[]")
+        except Exception as e:
+            errors.append(f"marketplace.json invalid: {e}")
+
     skills = {}
     for skill_md in sorted(glob.glob(os.path.join(ROOT, "skills", "*", "SKILL.md"))):
         fm = frontmatter(skill_md)

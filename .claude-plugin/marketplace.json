@@ -1,0 +1,18 @@
+{
+  "name": "llm-tuning-lab",
+  "description": "Marketplace for the llm-tuning-lab plugin: rigorous LLM tuning and post-training skills.",
+  "owner": {
+    "name": "kmamine"
+  },
+  "plugins": [
+    {
+      "name": "llm-tuning-lab",
+      "description": "A suite of 11 instructional skills for rigorous LLM tuning and post-training: full / parameter-efficient (LoRA, QLoRA) fine-tuning, continual pretraining, SFT, preference optimization (DPO/ORPO/KTO), model merging (TIES/DARE/SLERP/breadcrumbs/DELLA), the merge-corrected iterative SFT recipe, benchmark evaluation, autonomous hyperparameter sweeps, experiment tracking, and publishing - on a scientific-rigor backbone.",
+      "version": "0.1.0",
+      "source": "./",
+      "author": {
+        "name": "kmamine"
+      }
+    }
+  ]
+}
